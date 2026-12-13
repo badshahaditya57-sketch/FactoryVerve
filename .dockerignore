@@ -1,0 +1,11 @@
+.git
+.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+frontend/dist
+*.sqlite3
+*.pyc
+README.md
+hardware
+screenshots

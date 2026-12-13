@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: factoryguard-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: FACTORYGUARD_DB_PATH
+        value: /tmp/factoryguard.sqlite3
