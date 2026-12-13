@@ -25,7 +25,7 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
           from urllib.error import URLError
-          from scipy.io import MatReadError
+          from scipy.io.matlab import MatReadError
           import csv
           import time
           import hashlib
