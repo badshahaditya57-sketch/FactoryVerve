@@ -152,7 +152,7 @@ npm run build
 **License:** MIT (see LICENSE). This is an educational proof of concept built for startup-pitch demonstrations. Do not rely on it for equipment safety or critical maintenance decisions.
 
 
-## V2 development changes
+## Development changes
 
 - FactoryVerve branding with the existing navy-and-teal design retained.
 - A Digital Twin fault changes **only the selected machine**, not all six assets.
@@ -160,5 +160,3 @@ npm run build
 - Scenario-labelled synthetic runs, held-out run metrics, majority baseline and a separate noise-shifted synthetic stress test.
 - Business calculator defaults to an illustrative ₹3,500 monthly charge with break-even and conservative scenario comparisons; not customer-validated pricing.
 - Current scores do **not** establish field performance on real equipment. Real bearing data, customer pilots and hardware calibration are still pending.
-
-V2 development branch is not yet deployed on Render. Work-order persistence on free hosting remains ephemeral.
