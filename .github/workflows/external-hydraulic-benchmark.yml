@@ -1,0 +1,33 @@
+name: External hydraulic laboratory benchmark
+on:
+  push:
+    branches: [evidence-and-economics]
+    paths:
+      - 'backend/hydraulic_benchmark.py'
+      - 'tests/test_hydraulic_benchmark.py'
+      - '.github/workflows/external-hydraulic-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measured-data-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements.txt
+      - name: Verify benchmark implementation tests
+        run: python -m pytest -q tests/test_hydraulic_benchmark.py
+      - name: Fetch public mirrored measured data and evaluate
+        run: python -m backend.hydraulic_benchmark --download-mirror --data-dir data/hydraulic --report outputs/hydraulic_benchmark.json
+      - name: Store report and source hashes (not raw sensor files)
+        uses: actions/upload-artifact@v4
+        with:
+          name: factoryverve-hydraulic-lab-evaluation
+          path: outputs/hydraulic_benchmark.json
+          retention-days: 30

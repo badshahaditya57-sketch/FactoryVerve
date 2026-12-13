@@ -160,3 +160,27 @@ npm run build
 - Scenario-labelled synthetic runs, held-out run metrics, majority baseline and a separate noise-shifted synthetic stress test.
 - Business calculator defaults to an illustrative ₹3,500 monthly charge with break-even and conservative scenario comparisons; not customer-validated pricing.
 - Current scores do **not** establish field performance on real equipment. Real bearing data, customer pilots and hardware calibration are still pending.
+
+## Measured laboratory validation (December 2026)
+
+FactoryVerve has a **separate** measured-data condition-classification benchmark based on the UCI hydraulic-system dataset (2,205 60-second cycles). It is **not** the Random Forest/Isolation Forest model powering the simulated factory dashboard.
+
+- **Task:** distinguish controlled cooler-efficiency conditions at 3%, 20%, 100%.
+- **Measured channels:** TS1, TS2, TS3, TS4 (temperature) and VS1 (vibration); per-cycle means and standard deviations.
+- **Classifier:** Gaussian Naive Bayes.
+- **Holdout:** every fifth contiguous 10-cycle block; 1,760 train cycles, 445 test cycles on the **same lab rig**.
+- **Reproduced GitHub Actions result:** accuracy **0.995506**, macro F1 **0.995517**, balanced accuracy **0.995556**, majority-class baseline **0.337079**.
+- **Provenance:** original UCI dataset DOI [10.24432/C5CW21](https://doi.org/10.24432/C5CW21), fetched from a public GitHub mirror; mirror content was **not** independently checksum-verified against the original UCI archive.
+- **Limitations:** not a test on independent equipment, not forecasting future failures, not measuring FactoryVerve's ability to prevent downtime.
+
+Run it locally with:
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.hydraulic_benchmark --download-mirror --data-dir data/hydraulic --report outputs/hydraulic_benchmark.json
+```
+
+The report is reproducible via the [External hydraulic laboratory benchmark](.github/workflows/external-hydraulic-benchmark.yml) GitHub Actions workflow. No raw sensor data are committed to this repository. The previous [CWRU bearing benchmark](docs/REAL_DATA_VALIDATION.md) remains an **unrun** independent experiment.
+
+## Sourced business case & customer validation
+
+Read [Business Case and Validation](docs/BUSINESS_CASE_AND_VALIDATION.md): target customer segment, Government of India and NIST source links, transparent first-year sensitivity analysis, interviews, and the list of assumptions yet to validate. The dashboard's customer ROI calculator is **illustrative**, not customer-verified savings.
