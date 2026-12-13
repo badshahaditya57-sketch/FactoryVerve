@@ -25,10 +25,12 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
           from urllib.error import URLError
+          from scipy.io import MatReadError
           import csv
           import time
           import hashlib
           from scipy.io import loadmat
+          from io import BytesIO
           output=Path('data/cwru')
           output.mkdir(parents=True,exist_ok=True)
           ids=[97,98,99,100,109,110,111,112]
@@ -42,12 +44,15 @@ jobs:
                   for attempt in range(2):
                       try:
                           with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 research lab benchmark'}),timeout=35) as response:
-                              content=response.read(12_000_000)
-                          if not content.startswith(b'MATLAB') or len(content)>=12_000_000:
-                              raise ValueError('Not a MATLAB datafile')
+                              content=response.read(30_000_000)
+                          if len(content)>=30_000_000:
+                              raise ValueError('Unexpected file size')
+                          obj=loadmat(BytesIO(content))
+                          if not any(k.endswith('DE_time') for k in obj):
+                              raise ValueError('No drive-end signal in MATLAB file')
                           payload=content
                           break
-                      except (OSError,URLError,ValueError) as err:
+                      except (OSError,URLError,ValueError,MatReadError,TypeError) as err:
                           print(f'Cannot download {i} on attempt {attempt+1}: {err}')
                           time.sleep(2)
                   if payload:break
