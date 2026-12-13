@@ -39,3 +39,22 @@ def test_csv_upload():
         res = c.post("/api/analyze-csv?asset_id=MTR-021", files={"file": ("test.csv", csv_content, "text/csv")})
     assert res.status_code == 200, res.text
     assert res.json()["count"] == 6
+
+
+def test_v2_scoped_fault_changes_only_one_machine():
+    with TestClient(app) as c:
+        base = {a["id"]: a for a in c.get("/api/assets?scenario=mixed").json()["assets"]}
+        altered = {a["id"]: a for a in c.get("/api/assets?scenario=combined&focus_asset_id=MTR-021").json()["assets"]}
+    assert base["MTR-021"]["health_score"] != altered["MTR-021"]["health_score"]
+    assert all(base[i]["health_score"] == altered[i]["health_score"] for i in base if i != "MTR-021")
+
+def test_v2_scoring_and_disclosures():
+    with TestClient(app) as c:
+        healthy = c.get("/api/assets/MTR-021/analysis?scenario=healthy").json()["asset"]
+        bearing = c.get("/api/assets/MTR-021/analysis?scenario=bearing").json()["asset"]
+        metric = c.get("/api/model/metrics").json()
+        external = c.get("/api/model/external-benchmark").json()
+    assert healthy["health_score"] > bearing["health_score"] > 0
+    assert "score_method" in bearing
+    assert "shifted_synthetic_f1" in metric
+    assert external["status"] == "not_run"

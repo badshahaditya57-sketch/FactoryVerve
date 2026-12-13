@@ -1,4 +1,4 @@
-"""FactoryGuard API and optional built React frontend (single-service deployment)."""
+"""FactoryVerve API and optional built React frontend (single-service deployment)."""
 from __future__ import annotations
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
     get_bundle()  # Train demo models in memory once on start; no external downloads.
     yield
 
-app = FastAPI(title="FactoryGuard API", version="1.0.0", description="Synthetic machine monitoring demo", lifespan=lifespan)
+app = FastAPI(title="FactoryVerve API", version="2.0.0", description="Synthetic machine monitoring demo", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=False, allow_methods=["GET", "POST", "PATCH"], allow_headers=["*"])
 
 
@@ -44,16 +44,18 @@ def summarize_asset(asset, scenario="mixed"):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "app": "FactoryGuard", "mode": "synthetic software prototype", "version": "1.0.0"}
+    return {"status": "ok", "app": "FactoryVerve", "mode": "synthetic software prototype", "version": "2.0.0"}
 
 @app.get("/api/scenarios")
 def scenarios():
     return {"scenarios": SCENARIOS}
 
 @app.get("/api/assets")
-def assets(scenario: str = "mixed"):
+def assets(scenario: str = "mixed", focus_asset_id: str | None = None):
     check_scenario(scenario)
-    machines = [summarize_asset(a, scenario) for a in ASSETS]
+    if scenario != "mixed" and focus_asset_id:
+        check_asset(focus_asset_id)
+    machines = [summarize_asset(a, scenario if not focus_asset_id or a["id"] == focus_asset_id else "mixed") for a in ASSETS]
     return {"assets": machines, "summary": {
         "total": len(machines),
         "healthy": sum(a["status"] == "healthy" for a in machines),
@@ -78,11 +80,13 @@ def analysis(asset_id: str, scenario: str = "mixed"):
     return {"asset": summarize_asset(asset, scenario), "history": scored, "synthetic": True}
 
 @app.get("/api/events")
-def events(scenario: str = "mixed"):
+def events(scenario: str = "mixed", focus_asset_id: str | None = None):
     check_scenario(scenario)
+    if scenario != "mixed" and focus_asset_id:
+        check_asset(focus_asset_id)
     results = []
     for a in ASSETS:
-        obj = summarize_asset(a, scenario)
+        obj = summarize_asset(a, scenario if not focus_asset_id or a["id"] == focus_asset_id else "mixed")
         if obj["status"] != "healthy":
             results.append({"id": f"ALT-{a['id']}", "asset_id": a["id"], "asset_name": a["name"], "severity": obj["status"], "message": obj["diagnosis"], "recommendation": obj["recommendations"][0], "timestamp": obj["latest"]["timestamp"]})
     return {"events": sorted(results, key=lambda r: 0 if r["severity"] == "critical" else 1)}
@@ -91,6 +95,10 @@ def events(scenario: str = "mixed"):
 def model_metrics():
     _, _, metrics = get_bundle()
     return metrics
+
+@app.get("/api/model/external-benchmark")
+def external_benchmark():
+    return {"status": "not_run", "message": "No external real-vibration dataset has been evaluated; demo metrics are synthetic."}
 
 class WorkOrderIn(BaseModel):
     asset_id: str
@@ -120,7 +128,7 @@ def patch_work_order(order_id: str, item: WorkOrderStatus):
 @app.post("/api/analyze-csv")
 async def analyze_csv(file: UploadFile = File(...), asset_id: str = "MTR-021"):
     asset = check_asset(asset_id)
-    if not file.filename.lower().endswith(".csv"):
+    if not (file.filename or "").lower().endswith(".csv"):
         raise HTTPException(400, "Upload a .csv file")
     raw = await file.read(750_001)
     if len(raw) > 750_000:
@@ -144,6 +152,10 @@ async def analyze_csv(file: UploadFile = File(...), asset_id: str = "MTR-021"):
                 import math
                 if not math.isfinite(v):
                     raise ValueError("Non-finite sensor value")
+            if not (0 <= obj["vibration_rms_g"] <= 200 and -50 <= obj["temperature_c"] <= 300
+                    and 0 <= obj["current_a"] <= 5000 and 0 <= obj["rpm"] <= 100000
+                    and 0 <= obj["load_pct"] <= 100):
+                raise ValueError("Out-of-range sensor value; verify units")
             rows.append({**obj, **analyze_reading(obj, asset)})
     except (ValueError, TypeError, KeyError, UnicodeError) as exc:
         raise HTTPException(400, f"Invalid CSV: {exc}") from exc
@@ -163,4 +175,4 @@ def react_fallback(full_path: str):
         if target.is_file() and DIST.resolve() in target.parents:
             return FileResponse(target)
         return FileResponse(DIST / "index.html")
-    return {"message": "FactoryGuard backend is ready. Start the React development server on http://localhost:5173."}
+    return {"message": "FactoryVerve backend is ready. Start the React development server on http://localhost:5173."}

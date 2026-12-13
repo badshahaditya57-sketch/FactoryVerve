@@ -1,1 +1,1 @@
-"""FactoryGuard demonstration backend."""
+"""FactoryVerve demonstration backend."""
