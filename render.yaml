@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: factoryguard-demo
+    name: factoryverve-demo
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
@@ -10,5 +10,5 @@ services:
     envVars:
       - key: PYTHONUNBUFFERED
         value: "1"
-      - key: FACTORYGUARD_DB_PATH
-        value: /tmp/factoryguard.sqlite3
+      - key: FACTORYVERVE_DB_PATH
+        value: /tmp/factoryverve.sqlite3
