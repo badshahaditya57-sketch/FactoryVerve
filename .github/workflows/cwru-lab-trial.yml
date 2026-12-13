@@ -33,7 +33,7 @@ jobs:
           from io import BytesIO
           output=Path('data/cwru')
           output.mkdir(parents=True,exist_ok=True)
-          ids=[97,98,99,100,109,110,111,112]
+          ids=[97,98,99,100,109,110,112]  # 111 often returns incomplete bytes from original server
           for i in ids:
               urls=[
                   f'https://engineering.case.edu/sites/default/files/{i}.mat',
