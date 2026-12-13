@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-DB_PATH = os.getenv("FACTORYGUARD_DB_PATH", str(Path(__file__).resolve().parent / "factoryguard.sqlite3"))
+DB_PATH = os.getenv("FACTORYVERVE_DB_PATH", os.getenv("FACTORYGUARD_DB_PATH", str(Path(__file__).resolve().parent / "factoryverve.sqlite3")))
 
 def connect():
     Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
