@@ -1,7 +1,7 @@
 name: FactoryVerve V2 checks
 on:
   push:
-    branches: [factoryverve-v2]
+    branches: [main, render-release-prep]
   pull_request:
     branches: [main]
 jobs:
