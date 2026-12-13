@@ -1,10 +1,10 @@
-# FactoryGuard
+# FactoryVerve
 
 ### Predict Failures. Prevent Downtime.
 
-**FactoryGuard V1.0** is a full-stack **software-only predictive-maintenance concept demonstrator** for Indian small and medium manufacturers. It includes a premium React dashboard, FastAPI endpoints, virtual IoT sensors, synthetic-data machine-learning models, fault scenario simulator, maintenance work orders, and a transparent business-impact calculator.
+**FactoryVerve V2.0 (development branch)** is a full-stack **software-only predictive-maintenance concept demonstrator** for Indian small and medium manufacturers. It includes a premium React dashboard, FastAPI endpoints, virtual IoT sensors, synthetic-data machine-learning models, fault scenario simulator, maintenance work orders, and a transparent business-impact calculator.
 
-> **Important:** All built-in sensor readings are simulated. ML models were trained and evaluated using algorithmically generated, rule-labelled readings. Model scores show how the interface would function; they are **not validated real-world failure predictions or industrial safety advice**. The product does not estimate actual remaining useful life.
+> **Important:** All built-in sensor readings are simulated. ML models were trained and evaluated using algorithmically generated, scenario-labelled readings. Model scores show how the interface would function; they are **not validated real-world failure predictions or industrial safety advice**. The product does not estimate actual remaining useful life.
 
 ## What's included
 
@@ -24,7 +24,7 @@
 
 Prerequisites: **Python 3.12**, **Node.js 20+**, npm, Windows PowerShell. Your Python 3.12.10 / Node.js 24 environment is supported.
 
-1. Extract the ZIP into a folder such as `C:\Users\<your-user>\FactoryGuard`.
+1. Extract the ZIP into a folder such as `C:\Users\<your-user>\FactoryVerve`.
 2. Right-click in the folder and select **Open in Terminal**, or open PowerShell in that folder.
 3. **Fastest:** double-click `INSTALL_AND_RUN.bat` to install dependencies, run the backend tests, compile the frontend, and open the two server windows. Alternatively, run the following PowerShell command:
 
@@ -86,7 +86,7 @@ Industrial dashboard, analytics and maintenance workflow
 ## Repository layout
 
 ```text
-FactoryGuard/
+FactoryVerve/
 ├── backend/
 │   ├── main.py              # FastAPI HTTP endpoints and frontend serving
 │   ├── simulator.py         # Deterministic virtual IoT telemetry
@@ -150,3 +150,15 @@ npm run build
 - Add durable cloud storage, access controls, monitoring, user accounts, and audit logs.
 
 **License:** MIT (see LICENSE). This is an educational proof of concept built for startup-pitch demonstrations. Do not rely on it for equipment safety or critical maintenance decisions.
+
+
+## V2 development changes
+
+- FactoryVerve branding with the existing navy-and-teal design retained.
+- A Digital Twin fault changes **only the selected machine**, not all six assets.
+- Transparent condition health index based on normalized sensor deviations; no remaining-life claim.
+- Scenario-labelled synthetic runs, held-out run metrics, majority baseline and a separate noise-shifted synthetic stress test.
+- Business calculator defaults to an illustrative ₹3,500 monthly charge with break-even and conservative scenario comparisons; not customer-validated pricing.
+- Current scores do **not** establish field performance on real equipment. Real bearing data, customer pilots and hardware calibration are still pending.
+
+V2 development branch is not yet deployed on Render. Work-order persistence on free hosting remains ephemeral.
