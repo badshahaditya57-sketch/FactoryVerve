@@ -2,7 +2,7 @@
 
 ### Predict Failures. Prevent Downtime.
 
-**FactoryVerve V2.0 (development branch)** is a full-stack **software-only predictive-maintenance concept demonstrator** for Indian small and medium manufacturers. It includes a premium React dashboard, FastAPI endpoints, virtual IoT sensors, synthetic-data machine-learning models, fault scenario simulator, maintenance work orders, and a transparent business-impact calculator.
+**FactoryVerve* is a full-stack **software-only predictive-maintenance concept demonstrator** for Indian small and medium manufacturers. It includes a premium React dashboard, FastAPI endpoints, virtual IoT sensors, synthetic-data machine-learning models, fault scenario simulator, maintenance work orders, and a transparent business-impact calculator.
 
 > **Important:** All built-in sensor readings are simulated. ML models were trained and evaluated using algorithmically generated, scenario-labelled readings. Model scores show how the interface would function; they are **not validated real-world failure predictions or industrial safety advice**. The product does not estimate actual remaining useful life.
 
