@@ -1,8 +1,8 @@
-# FactoryGuard Windows installation. Run from PowerShell:
+# FactoryVerve Windows installation. Run from PowerShell:
 # powershell -ExecutionPolicy Bypass -File .\setup.ps1
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-Write-Host "`nFactoryGuard | Full-stack setup" -ForegroundColor Cyan
+Write-Host "`nFactoryVerve | Full-stack setup" -ForegroundColor Cyan
 foreach ($cmd in @('python','node','npm')) {
     if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
         throw "Missing required command: $cmd. Install Python 3.12 and Node.js 20+ before setup."
