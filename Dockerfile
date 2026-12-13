@@ -8,7 +8,7 @@ RUN npm run build
 
 # Package the Python API and compiled dashboard in one Render web service.
 FROM python:3.12-slim
-ENV PYTHONUNBUFFERED=1 PORT=10000 FACTORYGUARD_DB_PATH=/tmp/factoryguard.sqlite3
+ENV PYTHONUNBUFFERED=1 PORT=10000 FACTORYVERVE_DB_PATH=/tmp/factoryverve.sqlite3
 WORKDIR /app
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
